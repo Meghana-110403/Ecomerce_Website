@@ -26,9 +26,9 @@ export function OrdersPage(){
                 </div>
 
                 <div className="right-section">
-                    <a className="orders-link header-link" href="/orders">
+                    <Link className="orders-link header-link" to="/orders">
                         <span className="orders-text">Orders</span>
-                    </a>
+                    </Link>
 
                     <Link className="cart-link header-link" to="/checkout">
                         <img className="cart-icon" src="images/icons/cart-icon.png" />
