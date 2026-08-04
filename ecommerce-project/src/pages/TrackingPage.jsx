@@ -27,7 +27,7 @@ export function TrackingPage(){
                         <span class="orders-text">Orders</span>
                     </Link>
 
-                    <Link class="cart-link header-link" to=".checkout">
+                    <Link class="cart-link header-link" to="/checkout">
                         <img class="cart-icon" src="images/icons/cart-icon.png" />
                         <div class="cart-quantity">3</div>
                         <div class="cart-text">Cart</div>
