@@ -10,9 +10,9 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />}></Route>
-      <Route path="/checkout" element={<CheckoutPage />}></Route>
-      <Route path="/orders" element={<OrdersPage />}></Route>
-      <Route path="/tracking" element={<TrackingPage />}></Route>
+      <Route path="/.checkout" element={<CheckoutPage />}></Route>
+      <Route path="/.orders" element={<OrdersPage />}></Route>
+      <Route path="/.tracking" element={<TrackingPage />}></Route>
 
     </Routes>
     
