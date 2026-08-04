@@ -1,5 +1,4 @@
-import { Link, Links } from 'react-router';
-import { Header } from '../components/Header';
+import { Link } from 'react-router';
 import './OrdersPage.css';
 export function OrdersPage(){
     return(
