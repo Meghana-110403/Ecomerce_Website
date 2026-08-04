@@ -1,221 +1,221 @@
-import { Link } from 'react-router';
+import {Link} from 'react-router';
 import './checkout-header.css';
 import './CheckoutPage.css';
 export function CheckoutPage(){
     return(
         <>
             <title>Checkout</title>
-            <div className="checkout-header">
-            <div className="header-content">
-                <div className="checkout-header-left-section">
-                <Link to="/">
-                    <img className="logo" src="images/logo.png" />
-                    <img className="mobile-logo" src="images/mobile-logo.png" />
-                </Link>
-                </div>
+            <div class="checkout-header">
+                <div class="header-content">
+                    <div class="checkout-header-left-section">
+                        <Link to="index.html">
+                            <img class="logo" src="images/logo.png" />
+                            <img class="mobile-logo" src="images/mobile-logo.png" />
+                        </Link>
+                    </div>
 
-                <div className="checkout-header-middle-section">
-                Checkout (<Link className="return-to-home-link"
-                    to="/">3 items</Link>)
-                </div>
+                    <div class="checkout-header-middle-section">
+                    Checkout (<Link class="return-to-home-link"
+                        to="index.html">3 items</Link>)
+                    </div>
 
-                <div className="checkout-header-right-section">
-                <img src="images/icons/checkout-lock-icon.png" />
+                    <div class="checkout-header-right-section">
+                    <img src="images/icons/checkout-lock-icon.png" />
+                    </div>
                 </div>
             </div>
-            </div>
 
-            <div className="checkout-page">
-            <div className="page-title">Review your order</div>
+            <div class="checkout-page">
+                <div class="page-title">Review your order</div>
 
-            <div className="checkout-grid">
-                <div className="order-summary">
-                <div className="cart-item-container">
-                    <div className="delivery-date">
-                    Delivery date: Tuesday, June 21
+                <div class="checkout-grid">
+                    <div class="order-summary">
+                        <div class="cart-item-container">
+                            <div class="delivery-date">
+                                Delivery date: Tuesday, June 21
+                            </div>
+
+                            <div class="cart-item-details-grid">
+                                <img class="product-image"
+                                src="images/products/athletic-cotton-socks-6-pairs.jpg" />
+
+                                <div class="cart-item-details">
+                                    <div class="product-name">
+                                        Black and Gray Athletic Cotton Socks - 6 Pairs
+                                    </div>
+                                    <div class="product-price">
+                                        $10.90
+                                    </div>
+                                    <div class="product-quantity">
+                                        <span>
+                                            Quantity: <span class="quantity-label">2</span>
+                                        </span>
+                                        <span class="update-quantity-link link-primary">
+                                            Update
+                                        </span>
+                                        <span class="delete-quantity-link link-primary">
+                                            Delete
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="delivery-options">
+                                    <div class="delivery-options-title">
+                                        Choose a delivery option:
+                                    </div>
+                                    <div class="delivery-option">
+                                        <input type="radio" checked
+                                        class="delivery-option-input"
+                                        name="delivery-option-1" />
+                                        <div>
+                                            <div class="delivery-option-date">
+                                                Tuesday, June 21
+                                            </div>
+                                            <div class="delivery-option-price">
+                                                FREE Shipping
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="delivery-option">
+                                        <input type="radio"
+                                        class="delivery-option-input"
+                                        name="delivery-option-1" />
+                                        <div>
+                                            <div class="delivery-option-date">
+                                                Wednesday, June 15
+                                            </div>
+                                            <div class="delivery-option-price">
+                                                $4.99 - Shipping
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="delivery-option">
+                                        <input type="radio"
+                                        class="delivery-option-input"
+                                        name="delivery-option-1" />
+                                        <div>
+                                            <div class="delivery-option-date">
+                                                Monday, June 13
+                                            </div>
+                                            <div class="delivery-option-price">
+                                                $9.99 - Shipping
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cart-item-container">
+                            <div class="delivery-date">
+                                Delivery date: Wednesday, June 15
+                            </div>
+
+                            <div class="cart-item-details-grid">
+                                <img class="product-image"
+                                src="images/products/intermediate-composite-basketball.jpg" />
+
+                                <div class="cart-item-details">
+                                    <div class="product-name">
+                                        Intermediate Size Basketball
+                                    </div>
+                                    <div class="product-price">
+                                        $20.95
+                                    </div>
+                                    <div class="product-quantity">
+                                        <span>
+                                            Quantity: <span class="quantity-label">1</span>
+                                        </span>
+                                        <span class="update-quantity-link link-primary">
+                                            Update
+                                        </span>
+                                        <span class="delete-quantity-link link-primary">
+                                            Delete
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="delivery-options">
+                                    <div class="delivery-options-title">
+                                        Choose a delivery option:
+                                    </div>
+
+                                    <div class="delivery-option">
+                                        <input type="radio" class="delivery-option-input"
+                                        name="delivery-option-2" />
+                                        <div>
+                                            <div class="delivery-option-date">
+                                                Tuesday, June 21
+                                            </div>
+                                            <div class="delivery-option-price">
+                                                FREE Shipping
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="delivery-option">
+                                        <input type="radio" checked class="delivery-option-input"
+                                        name="delivery-option-2" />
+                                        <div>
+                                            <div class="delivery-option-date">
+                                                Wednesday, June 15
+                                            </div>
+                                            <div class="delivery-option-price">
+                                                $4.99 - Shipping
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="delivery-option">
+                                        <input type="radio" class="delivery-option-input"
+                                        name="delivery-option-2" />
+                                        <div>
+                                            <div class="delivery-option-date">
+                                                Monday, June 13
+                                            </div>
+                                            <div class="delivery-option-price">
+                                                $9.99 - Shipping
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
-                    <div className="cart-item-details-grid">
-                    <img className="product-image"
-                        src="images/products/athletic-cotton-socks-6-pairs.jpg" />
+                    <div class="payment-summary">
+                        <div class="payment-summary-title">
+                            Payment Summary
+                        </div>
 
-                    <div className="cart-item-details">
-                        <div className="product-name">
-                        Black and Gray Athletic Cotton Socks - 6 Pairs
+                        <div class="payment-summary-row">
+                            <div>Items (3):</div>
+                            <div class="payment-summary-money">$42.75</div>
                         </div>
-                        <div className="product-price">
-                        $10.90
-                        </div>
-                        <div className="product-quantity">
-                        <span>
-                            Quantity: <span className="quantity-label">2</span>
-                        </span>
-                        <span className="update-quantity-link link-primary">
-                            Update
-                        </span>
-                        <span className="delete-quantity-link link-primary">
-                            Delete
-                        </span>
-                        </div>
-                    </div>
 
-                    <div className="delivery-options">
-                        <div className="delivery-options-title">
-                        Choose a delivery option:
+                        <div class="payment-summary-row">
+                            <div>Shipping &amp; handling:</div>
+                            <div class="payment-summary-money">$4.99</div>
                         </div>
-                        <div className="delivery-option">
-                        <input type="radio" checked
-                            className="delivery-option-input"
-                            name="delivery-option-1" />
-                        <div>
-                            <div className="delivery-option-date">
-                            Tuesday, June 21
-                            </div>
-                            <div className="delivery-option-price">
-                            FREE Shipping
-                            </div>
+
+                        <div class="payment-summary-row subtotal-row">
+                            <div>Total before tax:</div>
+                            <div class="payment-summary-money">$47.74</div>
                         </div>
+
+                        <div class="payment-summary-row">
+                            <div>Estimated tax (10%):</div>
+                            <div class="payment-summary-money">$4.77</div>
                         </div>
-                        <div className="delivery-option">
-                        <input type="radio"
-                            className="delivery-option-input"
-                            name="delivery-option-1" />
-                        <div>
-                            <div className="delivery-option-date">
-                            Wednesday, June 15
-                            </div>
-                            <div className="delivery-option-price">
-                            $4.99 - Shipping
-                            </div>
+
+                        <div class="payment-summary-row total-row">
+                            <div>Order total:</div>
+                            <div class="payment-summary-money">$52.51</div>
                         </div>
-                        </div>
-                        <div className="delivery-option">
-                        <input type="radio"
-                            className="delivery-option-input"
-                            name="delivery-option-1" />
-                        <div>
-                            <div className="delivery-option-date">
-                            Monday, June 13
-                            </div>
-                            <div className="delivery-option-price">
-                            $9.99 - Shipping
-                            </div>
-                        </div>
-                        </div>
-                    </div>
+
+                        <button class="place-order-button button-primary">
+                            Place your order
+                        </button>
                     </div>
                 </div>
-
-                <div className="cart-item-container">
-                    <div className="delivery-date">
-                    Delivery date: Wednesday, June 15
-                    </div>
-
-                    <div className="cart-item-details-grid">
-                    <img className="product-image"
-                        src="images/products/intermediate-composite-basketball.jpg" />
-
-                    <div className="cart-item-details">
-                        <div className="product-name">
-                        Intermediate Size Basketball
-                        </div>
-                        <div className="product-price">
-                        $20.95
-                        </div>
-                        <div className="product-quantity">
-                        <span>
-                            Quantity: <span className="quantity-label">1</span>
-                        </span>
-                        <span className="update-quantity-link link-primary">
-                            Update
-                        </span>
-                        <span className="delete-quantity-link link-primary">
-                            Delete
-                        </span>
-                        </div>
-                    </div>
-
-                    <div className="delivery-options">
-                        <div className="delivery-options-title">
-                        Choose a delivery option:
-                        </div>
-
-                        <div className="delivery-option">
-                        <input type="radio" className="delivery-option-input"
-                            name="delivery-option-2" />
-                        <div>
-                            <div className="delivery-option-date">
-                            Tuesday, June 21
-                            </div>
-                            <div className="delivery-option-price">
-                            FREE Shipping
-                            </div>
-                        </div>
-                        </div>
-                        <div className="delivery-option">
-                        <input type="radio" checked className="delivery-option-input"
-                            name="delivery-option-2" />
-                        <div>
-                            <div className="delivery-option-date">
-                            Wednesday, June 15
-                            </div>
-                            <div className="delivery-option-price">
-                            $4.99 - Shipping
-                            </div>
-                        </div>
-                        </div>
-                        <div className="delivery-option">
-                        <input type="radio" className="delivery-option-input"
-                            name="delivery-option-2" />
-                        <div>
-                            <div className="delivery-option-date">
-                            Monday, June 13
-                            </div>
-                            <div className="delivery-option-price">
-                            $9.99 - Shipping
-                            </div>
-                        </div>
-                        </div>
-                    </div>
-                    </div>
-                </div>
-                </div>
-
-                <div className="payment-summary">
-                    <div className="payment-summary-title">
-                    Payment Summary
-                    </div>
-
-                    <div className="payment-summary-row">
-                    <div>Items (3):</div>
-                    <div className="payment-summary-money">$42.75</div>
-                    </div>
-
-                    <div className="payment-summary-row">
-                    <div>Shipping &amp; handling:</div>
-                    <div className="payment-summary-money">$4.99</div>
-                    </div>
-
-                    <div className="payment-summary-row subtotal-row">
-                    <div>Total before tax:</div>
-                    <div className="payment-summary-money">$47.74</div>
-                    </div>
-
-                    <div className="payment-summary-row">
-                    <div>Estimated tax (10%):</div>
-                    <div className="payment-summary-money">$4.77</div>
-                    </div>
-
-                    <div className="payment-summary-row total-row">
-                    <div>Order total:</div>
-                    <div className="payment-summary-money">$52.51</div>
-                    </div>
-
-                    <button className="place-order-button button-primary">
-                    Place your order
-                    </button>
-                </div>
-            </div>
             </div>
         </>
     );
