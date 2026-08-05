@@ -22,7 +22,8 @@ export function Header(){
             </div>
 
             <div className="right-section">
-                <NavLink className="orders-link header-link" to="/orders">
+                <NavLink className={({isActive}) => `orders-link header-link ${isActive ? 'active' : ''}`} 
+                    to="/orders">
 
                 <span className="orders-text">Orders</span>
                 </NavLink>
