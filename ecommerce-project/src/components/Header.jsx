@@ -27,7 +27,7 @@ export function Header(){
                     return `orders-link header-link MARKER-${isActive}`;
                     }} to="/orders">
 
-                    <span className="orders-text">TESTING123</span>
+                    <span className="orders-text">Orders</span>
                 </NavLink>
 
                 <NavLink className="cart-link header-link" to="/checkout">
