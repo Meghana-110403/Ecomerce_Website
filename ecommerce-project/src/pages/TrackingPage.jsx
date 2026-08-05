@@ -4,6 +4,7 @@ import '../components/header.css';
 export function TrackingPage(){
     return(
         <>
+            <link rel="icon" type="image/svg+xml" href="/tracking-favicon.png" />
             <title>Tracking</title>
             <div class="header">
                 <div class="left-section">
