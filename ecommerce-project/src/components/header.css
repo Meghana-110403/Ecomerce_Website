@@ -147,7 +147,6 @@
   width: 26px;
   text-align: center;
 }
-.header .orders-link .active{
+.header .orders-link.active{
   text-decoration: underline;
-  text-decoration-color: white;
 }
