@@ -148,6 +148,6 @@
   text-align: center;
 }
 
-.orders-link, .cart-link{
+.header .orders-link.active{
   text-decoration: underline;
 }
