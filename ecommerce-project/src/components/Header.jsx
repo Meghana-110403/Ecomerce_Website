@@ -22,9 +22,12 @@ export function Header(){
             </div>
 
             <div className="right-section">
-                <NavLink className={({isActive}) => `orders-link header-link MARKER-${isActive}`} to="/orders">
+                <NavLink className={({isActive}) => {
+                    console.log('isActive value:', isActive);
+                    return `orders-link header-link MARKER-${isActive}`;
+                    }} to="/orders">
 
-                <span className="orders-text">Orders</span>
+                    <span className="orders-text">TESTING123</span>
                 </NavLink>
 
                 <NavLink className="cart-link header-link" to="/checkout">
