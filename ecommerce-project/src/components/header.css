@@ -110,8 +110,6 @@
   align-items: center;
   padding-left: 13px;
   padding-right: 13px;
-  text-decoration: underline;
-  text-decoration-color: white;
 }
 
 .header .orders-text {
@@ -149,7 +147,7 @@
   width: 26px;
   text-align: center;
 }
-/*.header .orders-link.active{
+.header .orders-link .active{
   text-decoration: underline;
   text-decoration-color: white;
-}*/
+}
