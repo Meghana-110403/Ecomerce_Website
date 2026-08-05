@@ -1,10 +1,11 @@
 import { Link } from 'react-router';
 import { Header } from '../components/Header';
 import './OrdersPage.css';
+import ordersFavIcon from '../assets/images/orders-favicon.png';
 export function OrdersPage(){
     return(
         <>
-            <link rel="icon" type="image/svg+xml" href="/orders-favicon.png" />
+            <link rel="icon" type="image/svg+xml" href={ordersFavIcon} />
             <title>Orders</title>
 
             <Header />
