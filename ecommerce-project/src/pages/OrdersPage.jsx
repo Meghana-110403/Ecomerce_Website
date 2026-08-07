@@ -8,7 +8,7 @@ export function OrdersPage(){
             <link rel="icon" type="image/svg+xml" href={ordersFavIcon} />
             <title>Orders</title>
 
-            <Header />
+            <Header/>
 
             <div className="orders-page">
                 <div className="page-title">Your Orders</div>
