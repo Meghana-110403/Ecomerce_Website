@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import './TrackingPage.css';
-import '../components/header.css';
-import trackingFavIcon from '../assets/images/tracking-favicon.png'
+import '../../components/header.css';
+import trackingFavIcon from '../../assets/images/tracking-favicon.png'
 export function TrackingPage(){
     return(
         <>
