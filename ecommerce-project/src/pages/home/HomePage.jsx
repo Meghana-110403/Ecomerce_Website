@@ -8,12 +8,11 @@ export function HomePage({cart}){
     const[products, setProducts] = useState([]);
     
     useEffect(()=>{
-        axios.get('/api/products')
-        .then((response) =>{
+        const fetchHomePage = async()=>{
+        const response = await axios.get('/api/products')
             setProducts(response.data)
-        });
-
-        
+        }
+        fetchHomePage();
     },[]);
     
     return(

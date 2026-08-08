@@ -4,10 +4,11 @@ import axios from 'axios';
 export function PaymentSummary(){
     const[paymentSummary, setPaymentSummary] = useState([]);
         useEffect(()=>{
-            axios.get('/api/payment-summary')
-            .then((response)=>{
+            const fetchPaymentSummary = async()=>{
+            const response = await axios.get('/api/payment-summary')
                 setPaymentSummary(response.data)
-            });
+            }
+            fetchPaymentSummary();
         },[]);
     return(
         <div className="payment-summary">

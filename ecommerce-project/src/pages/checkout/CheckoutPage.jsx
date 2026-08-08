@@ -9,10 +9,11 @@ import { PaymentSummary } from './PaymentSummary';
 export function CheckoutPage({cart}){
     const[deliveryOptions, setDeliveryOptions] = useState([]);
     useEffect(()=>{
-        axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
-        .then((response)=>{
+        const fetchCheckOutPage = async()=>{
+        const response = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
             setDeliveryOptions(response.data)
-        });
+        }
+        fetchCheckOutPage();
     },[]);
     return(
         <>
