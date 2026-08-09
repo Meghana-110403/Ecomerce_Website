@@ -1,77 +1,70 @@
-import { Link } from 'react-router';
+import { Link, useParams } from 'react-router';
 import './TrackingPage.css';
 import '../../components/header.css';
 import trackingFavIcon from '../../assets/images/tracking-favicon.png'
-export function TrackingPage(){
+import { Header } from '../../components/Header';
+import { useEffect, useState } from 'react';
+import dayjs from 'dayjs';
+import axios from 'axios';
+export function TrackingPage({cart}){
+    const {orderId, productId} = useParams();
+    const [order, setOrder] = useState(null);
+    useEffect(()=>{
+        const fetchOrder = async()=>{
+            const response = await axios.get(`/api/orders/${orderId}?expand=products`);
+            setOrder(response.data);
+        };
+        fetchOrder();
+    },[orderId]);
+    if(!order){
+        return null;
+    }
+    const orderProduct = order.products.find(
+        (p)=>p.product.id === productId
+    );
+    const totalDeliveryTimeMs= orderProduct.estimatedTimeDeliveryTimeMs - order.orderTimeMs;
+    const timePassesMs = dayjs().valueOf() - order.orderTimeMs;
+    let deliveryPercent = (timePassesMs / totalDeliveryTimeMs)*100;
+    if(deliveryPercent > 100){
+        deliveryPercent=100;
+    }
+    const isPreparing = deliveryPercent < 33;
+    const isShipped = deliveryPercent >= 33 && deliveryPercent < 100;
+    const isDelivered = deliveryPercent === 100;
     return(
         <>
             <link rel="icon" type="image/svg+xml" href={trackingFavIcon} />
             <title>Tracking</title>
-            <div class="header">
-                <div class="left-section">
-                    <Link to="/" class="header-link">
-                        <img class="logo"
-                        src="images/logo-white.png" />
-                        <img class="mobile-logo"
-                        src="images/mobile-logo-white.png" />
-                    </Link>
-                </div>
-
-                <div class="middle-section">
-                    <input class="search-bar" type="text" placeholder="Search" />
-
-                    <button class="search-button">
-                        <img class="search-icon" src="images/icons/search-icon.png" />
-                    </button>
-                </div>
-
-                <div class="right-section">
-                    <Link class="orders-link header-link" to="/orders">
-                        <span class="orders-text">Orders</span>
-                    </Link>
-
-                    <Link class="cart-link header-link" to="/checkout">
-                        <img class="cart-icon" src="images/icons/cart-icon.png" />
-                        <div class="cart-quantity">3</div>
-                        <div class="cart-text">Cart</div>
-                    </Link>
-                </div>
-            </div>
-
-            <div class="tracking-page">
-                <div class="order-tracking">
-                    <Link class="back-to-orders-link link-primary" to="/orders">
+            <Header cart={cart} />
+            <div className="tracking-page">
+                <div className="order-tracking">
+                    <Link className="back-to-orders-link link-primary" to="/orders">
                         View all orders
                     </Link>
-
-                    <div class="delivery-date">
-                        Arriving on Monday, June 13
+                    <div className="delivery-date">
+                        {isDelivered ? 'Delivered on' : 'Arriving on'}{' '}
+                        {dayjs(orderProduct.estimatedTimeDeliveryTimeMs).format('dddd, MMMM D')}
                     </div>
-
-                    <div class="product-info">
-                        Black and Gray Athletic Cotton Socks - 6 Pairs
+                    <div className="product-info">
+                        {orderProduct.product.name}
                     </div>
-
-                    <div class="product-info">
-                        Quantity: 1
+                    <div className="product-info">
+                        Quantity: {orderProduct.quantity}
                     </div>
-
-                    <img class="product-image" src="images/products/athletic-cotton-socks-6-pairs.jpg" />
-
-                    <div class="progress-labels-container">
-                        <div class="progress-label">
+                    <img className="product-image" src={orderProduct.product.image} />
+                    <div className="progress-labels-container">
+                        <div className={`progress-label ${isPreparing ? 'current-status' : ''}`}>
                             Preparing
                         </div>
-                        <div class="progress-label current-status">
+                        <div className={`progress-label ${isShipped ? 'current-status' : ''}`}>
                             Shipped
                         </div>
-                        <div class="progress-label">
+                        <div className={`progress-label ${isDelivered ? 'current-status' : ''}`}>
                             Delivered
                         </div>
                     </div>
-
-                    <div class="progress-bar-container">
-                        <div class="progress-bar"></div>
+                    <div className="progress-bar-container">
+                        <div className="progress-bar" style={{width:`${deliveryPercent}%`}}></div>
                     </div>
                 </div>
             </div>

@@ -3,7 +3,7 @@ import './NotFoundPage.css';
 export function NotFoundPage(){
     return(
         <>
-            <Header />
+            <Header cart={cart}/>
             <div className="not-found-page">
                 Page not found
             </div>
