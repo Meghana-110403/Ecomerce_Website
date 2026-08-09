@@ -1,36 +1,30 @@
-/* ============================================================
-   Design tokens — "Urban Monochrome"
-   Black/white/grey neutrals let the product photography carry
-   the color, with a single vibrant cyan for actions, hot pink
-   reserved for sale badges, and gold for ratings.
-   ============================================================ */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --color-black: rgb(18, 18, 18);
-  --color-black-soft: rgb(30, 30, 30);
-  --color-black-elevated: rgb(40, 40, 40);
+  --color-black: rgb(44, 24, 16);       /* Deep Espresso #2C1810 */
+  --color-black-soft: rgb(58, 32, 22);
+  --color-black-elevated: rgb(74, 42, 29);
 
-  --color-bg: rgb(249, 249, 251);
-  --color-surface: rgb(255, 255, 255);
+  --color-bg: rgb(253, 248, 244);       /* Warm Cream #FDF8F4 */
+  --color-surface: rgb(255, 255, 255);  /* Pure White */
 
-  --color-ink: rgb(18, 18, 18);
-  --color-ink-muted: rgb(74, 74, 74);
-  --color-line: rgb(228, 228, 232);
+  --color-ink: rgb(61, 44, 38);         /* Soft Charcoal #3D2C26 */
+  --color-ink-muted: rgb(122, 100, 90);
+  --color-line: rgb(237, 225, 215);
 
-  --color-cyan: rgb(0, 180, 216);
-  --color-cyan-dark: rgb(0, 150, 183);
-  --color-cyan-light: rgb(224, 248, 253);
+  --color-cyan: rgb(212, 106, 78);       /* Terracotta #D46A4E (primary action) */
+  --color-cyan-dark: rgb(184, 85, 59);   /* Darker Terracotta #B8553B */
+  --color-cyan-light: rgb(251, 232, 224);/* Soft terracotta tint for hovers/highlights */
 
-  --color-pink: rgb(255, 0, 110);
-  --color-gold: rgb(255, 183, 3);
+  --color-pink: rgb(232, 184, 75);      /* Mustard Yellow #E8B84B (sale badge) */
+  --color-gold: rgb(245, 166, 35);      /* Warm Gold #F5A623 (star ratings) */
 
   --font-display: 'Poppins', 'Roboto', Arial, sans-serif;
   --font-body: 'Inter', 'Roboto', Arial, sans-serif;
 
-  --shadow-sm: 0 1px 3px rgba(18, 18, 18, 0.07);
-  --shadow-md: 0 8px 22px rgba(18, 18, 18, 0.09);
-  --shadow-lg: 0 20px 45px rgba(18, 18, 18, 0.16);
+  --shadow-sm: 0 1px 3px rgba(44, 24, 16, 0.08);
+  --shadow-md: 0 8px 22px rgba(44, 24, 16, 0.10);
+  --shadow-lg: 0 20px 45px rgba(44, 24, 16, 0.18);
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -74,13 +68,13 @@ input, select, button {
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 180, 216, 0.35);
+  box-shadow: 0 4px 14px rgba(212, 106, 78, 0.35);
   letter-spacing: 0.1px;
 }
 
 .button-primary:hover {
   background-image: linear-gradient(180deg, var(--color-cyan-dark), var(--color-cyan-dark));
-  box-shadow: 0 6px 18px rgba(0, 150, 183, 0.45);
+  box-shadow: 0 6px 18px rgba(184, 85, 59, 0.45);
   transform: translateY(-1px);
 }
 
