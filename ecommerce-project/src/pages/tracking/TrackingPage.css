@@ -2,15 +2,25 @@
   max-width: 850px;
   margin-top: 90px;
   margin-bottom: 100px;
-  padding-left: 30px;
-  padding-right: 30px;
+  padding: 30px;
 
-  /* margin-left: auto;
-     margin-right auto;
-     Is a trick for centering an element horizontally
-     without needing a container. */
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+
+
   margin-left: auto;
   margin-right: auto;
+}
+
+@media (max-width: 575px) {
+  .tracking-page {
+    margin-top: 75px;
+    margin-left: 15px;
+    margin-right: 15px;
+    padding: 20px;
+  }
 }
 
 .tracking-page .back-to-orders-link {
@@ -19,12 +29,15 @@
 }
 
 .tracking-page .delivery-date {
-  font-size: 25px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 600;
+  color: var(--color-ink);
   margin-bottom: 10px;
 }
 
 .tracking-page .product-info {
+  color: var(--color-ink-muted);
   margin-bottom: 3px;
 }
 
@@ -33,18 +46,22 @@
   max-height: 150px;
   margin-top: 25px;
   margin-bottom: 50px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
 }
 
 .tracking-page .progress-labels-container {
   display: flex;
   justify-content: space-between;
-  font-size: 20px;
+  font-family: var(--font-display);
+  font-size: 18px;
   font-weight: 500;
+  color: var(--color-ink-muted);
   margin-bottom: 15px;
 }
 
 .tracking-page .current-status {
-  color: rgb(25, 135, 84);
+  color: var(--color-cyan-dark);
 }
 
 @media (max-width: 575px) {
@@ -65,17 +82,20 @@
 }
 
 .tracking-page .progress-bar-container {
-  height: 25px;
+  height: 20px;
   width: 100%;
 
-  border: 1px solid rgb(200, 200, 200);
-  border-radius: 50px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
   overflow: hidden;
 }
 
 .tracking-page .progress-bar {
   height: 100%;
-  background-color: rgb(25, 135, 84);
-  border-radius: 50px;
+  background-color: var(--color-cyan);
+  background-image: linear-gradient(90deg, var(--color-cyan), var(--color-cyan-dark));
+  border-radius: 999px;
   width: 50%;
+  transition: width 0.4s ease;
 }

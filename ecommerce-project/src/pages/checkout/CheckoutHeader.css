@@ -2,7 +2,8 @@
   height: 60px;
   padding-left: 30px;
   padding-right: 30px;
-  background-color: white;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
 
   display: flex;
   justify-content: center;
@@ -23,35 +24,18 @@
 }
 
 .checkout-header .checkout-header-left-section {
-  width: 200px;
+  width: 60px;
 }
 
-.checkout-header .logo {
+.checkout-header .logo-link {
+  display: flex;
+  align-items: center;
+  color: var(--color-ink);
+}
+
+.checkout-header .logo-mark {
+  width: 26px;
   height: 26px;
-  margin-top: 0px;
-}
-
-.checkout-header .mobile-logo {
-  display: none;
-}
-
-/* @media is used to create responsive design (making the
-   website look good on any screen size). This @media
-   means when the screen width is 575px or less, different
-   styles (inside the {...}) will be applied. */
-@media (max-width: 575px) {
-  .checkout-header .checkout-header-left-section {
-    width: auto;
-  }
-
-  .checkout-header .logo {
-    display: none;
-  }
-
-  .checkout-header .mobile-logo {
-    display: inline-block;
-    height: 26px;
-  }
 }
 
 .checkout-header .checkout-header-middle-section {
@@ -59,28 +43,35 @@
   flex-shrink: 0;
   text-align: center;
 
-  font-size: 22px;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-ink);
 
   display: flex;
   justify-content: center;
 }
 
 .checkout-header .return-to-home-link {
-  color: rgb(25, 135, 84);
+  color: var(--color-cyan-dark);
 
   text-decoration: none;
   cursor: pointer;
 }
 
+.checkout-header .return-to-home-link:hover {
+  color: var(--color-black);
+  text-decoration: underline;
+}
+
 @media (max-width: 1000px) {
   .checkout-header .checkout-header-middle-section {
-    font-size: 20px;
+    font-size: 18px;
     margin-right: 60px;
   }
 
   .checkout-header .return-to-home-link {
-    font-size: 20px;
+    font-size: 18px;
   }
 }
 

@@ -1,30 +1,36 @@
-
+/* ============================================================
+   Design tokens — "Urban Monochrome"
+   Black/white/grey neutrals let the product photography carry
+   the color, with a single vibrant cyan for actions, hot pink
+   reserved for sale badges, and gold for ratings.
+   ============================================================ */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --color-forest-900: rgb(7, 46, 30);
-  --color-forest-800: rgb(11, 68, 50);
-  --color-forest-700: rgb(16, 92, 60);
-  --color-forest-600: rgb(25, 135, 84);
-  --color-forest-500: rgb(35, 155, 100);
-  --color-forest-100: rgb(224, 241, 231);
+  --color-black: rgb(18, 18, 18);
+  --color-black-soft: rgb(30, 30, 30);
+  --color-black-elevated: rgb(40, 40, 40);
 
-  --color-amber-600: rgb(199, 141, 41);
-  --color-amber-500: rgb(224, 163, 58);
-  --color-amber-100: rgb(250, 235, 210);
-
-  --color-cream: rgb(250, 248, 243);
+  --color-bg: rgb(249, 249, 251);
   --color-surface: rgb(255, 255, 255);
-  --color-ink: rgb(28, 33, 30);
-  --color-ink-muted: rgb(97, 106, 100);
-  --color-line: rgb(229, 224, 213);
+
+  --color-ink: rgb(18, 18, 18);
+  --color-ink-muted: rgb(74, 74, 74);
+  --color-line: rgb(228, 228, 232);
+
+  --color-cyan: rgb(0, 180, 216);
+  --color-cyan-dark: rgb(0, 150, 183);
+  --color-cyan-light: rgb(224, 248, 253);
+
+  --color-pink: rgb(255, 0, 110);
+  --color-gold: rgb(255, 183, 3);
 
   --font-display: 'Poppins', 'Roboto', Arial, sans-serif;
   --font-body: 'Inter', 'Roboto', Arial, sans-serif;
 
-  --shadow-sm: 0 1px 3px rgba(23, 43, 33, 0.08);
-  --shadow-md: 0 6px 20px rgba(23, 43, 33, 0.09);
-  --shadow-lg: 0 16px 40px rgba(23, 43, 33, 0.14);
+  --shadow-sm: 0 1px 3px rgba(18, 18, 18, 0.07);
+  --shadow-md: 0 8px 22px rgba(18, 18, 18, 0.09);
+  --shadow-lg: 0 20px 45px rgba(18, 18, 18, 0.16);
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -33,12 +39,14 @@
 
 body {
   font-family: var(--font-body);
-  color: var(--color-ink);
-  background-color: var(--color-cream);
+  color: var(--color-ink-muted);
+  background-color: var(--color-bg);
+  /* The <body> element has a default margin of 8px
+     on all sides. This removes the default margins. */
   margin: 0;
 }
 
-
+/* Remove the default margins of <p> elements. */
 p {
   margin: 0;
 }
@@ -61,24 +69,24 @@ input, select, button {
 
 .button-primary {
   color: rgb(255, 255, 255);
-  background-color: var(--color-forest-600);
-  background-image: linear-gradient(180deg, var(--color-forest-500), var(--color-forest-600));
+  background-color: var(--color-cyan);
+  background-image: linear-gradient(180deg, var(--color-cyan), var(--color-cyan-dark));
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 4px 14px rgba(0, 180, 216, 0.35);
   letter-spacing: 0.1px;
 }
 
 .button-primary:hover {
-  background-image: linear-gradient(180deg, var(--color-forest-500), var(--color-forest-700));
-  box-shadow: var(--shadow-md);
+  background-image: linear-gradient(180deg, var(--color-cyan-dark), var(--color-cyan-dark));
+  box-shadow: 0 6px 18px rgba(0, 150, 183, 0.45);
   transform: translateY(-1px);
 }
 
 .button-primary:active {
   background-image: none;
-  background-color: var(--color-forest-700);
+  background-color: var(--color-cyan-dark);
   border-color: transparent;
   box-shadow: none;
   transform: translateY(0);
@@ -94,33 +102,36 @@ input, select, button {
 }
 
 .button-secondary:hover {
-  background-color: var(--color-forest-100);
-  border-color: var(--color-forest-500);
+  background-color: var(--color-black);
+  color: rgb(255, 255, 255);
+  border-color: var(--color-black);
   transform: translateY(-1px);
 }
 
 .button-secondary:active {
-  background-color: rgb(240, 240, 240);
+  background-color: var(--color-black-soft);
   box-shadow: none;
   transform: translateY(0);
 }
 
 .limit-text-to-2-lines {
   display: -webkit-box;
+  line-clamp: 2;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
 .link-primary {
-  color: var(--color-forest-600);
+  color: var(--color-ink);
   font-weight: 500;
   cursor: pointer;
   text-underline-offset: 2px;
+  text-decoration-color: var(--color-cyan);
 }
 
 .link-primary:hover {
-  color: var(--color-forest-700);
+  color: var(--color-cyan-dark);
   text-decoration: underline;
   opacity: 1;
 }
@@ -129,7 +140,7 @@ input, select, button {
   opacity: 0.6;
 }
 
-
+/* Styles for dropdown selectors. */
 select {
   color: var(--color-ink);
   background-color: var(--color-surface);
@@ -143,6 +154,20 @@ select {
 
 select:focus,
 input:focus {
-  outline: 2px solid var(--color-amber-500);
+  outline: 2px solid var(--color-cyan);
   outline-offset: 1px;
+}
+
+/* Sale / discount badge — use on any element via className="sale-badge" */
+.sale-badge {
+  display: inline-block;
+  background-color: var(--color-pink);
+  color: rgb(255, 255, 255);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
 }

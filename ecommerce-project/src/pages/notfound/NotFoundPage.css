@@ -1,5 +1,13 @@
-.not-found-page{
-    margin-top: 60px;
-    text-align: center;
-    padding: 40px;
+.not-found-page {
+  margin-top: 60px;
+  min-height: calc(100vh - 60px);
+  text-align: center;
+  padding: 80px 40px;
+
+  background-color: var(--color-bg);
+
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--color-ink-muted);
 }

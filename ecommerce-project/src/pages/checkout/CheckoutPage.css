@@ -15,9 +15,11 @@
 }
 
 .checkout-page .page-title {
-  font-weight: 700;
-  font-size: 22px;
-  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--color-ink);
+  margin-bottom: 20px;
 }
 
 .checkout-page .checkout-grid {
@@ -25,7 +27,7 @@
   /* Here, 1fr means the first column will take
      up the remaining space in the grid. */
   grid-template-columns: 1fr 350px;
-  column-gap: 12px;
+  column-gap: 16px;
 
   /* Use align-items: start; to prevent the elements
      in the grid from stretching vertically. */
@@ -44,17 +46,21 @@
 
 .checkout-page .cart-item-container,
 .checkout-page .payment-summary {
-  border: 1px solid rgb(222, 222, 222);
-  border-radius: 4px;
-  padding: 18px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
 }
 
 .checkout-page .cart-item-container {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .checkout-page .payment-summary {
-  padding-bottom: 5px;
+  padding-bottom: 6px;
+  position: sticky;
+  top: 76px;
 }
 
 @media (max-width: 1000px) {
@@ -64,14 +70,16 @@
       placed in is determined by the order of the elements in
       the HTML. grid-row overrides this default ordering). */
     grid-row: 1;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+    position: static;
   }
 }
 
 .checkout-page .delivery-date {
-  color: rgb(25, 135, 84);
-  font-weight: 700;
-  font-size: 19px;
+  color: var(--color-cyan-dark);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
   margin-top: 5px;
   margin-bottom: 22px;
 }
@@ -95,6 +103,7 @@
 .checkout-page .product-image {
   max-width: 100%;
   max-height: 120px;
+  border-radius: var(--radius-sm);
 
   /* margin-left: auto;
      margin-right auto;
@@ -105,13 +114,15 @@
 }
 
 .checkout-page .product-name {
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--color-ink);
   margin-bottom: 8px;
 }
 
 .checkout-page .product-price {
-
   font-weight: 700;
+  color: var(--color-ink);
   margin-bottom: 5px;
 }
 
@@ -136,35 +147,45 @@
 
 .checkout-page .delivery-options-title {
   font-weight: 700;
+  color: var(--color-ink);
   margin-bottom: 10px;
 }
 
 .checkout-page .delivery-option {
   display: grid;
   grid-template-columns: 24px 1fr;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.checkout-page .delivery-option:hover {
+  background-color: var(--color-cyan-light);
 }
 
 .checkout-page .delivery-option-input {
   margin: 3px 5px 0px 0px;
   cursor: pointer;
+  accent-color: var(--color-cyan);
 }
 
 .checkout-page .delivery-option-date {
-
   font-weight: 500;
   margin-bottom: 3px;
 }
 
 .checkout-page .delivery-option-price {
-  color: rgb(120, 120, 120);
+  color: var(--color-ink-muted);
   font-size: 15px;
 }
 
 .checkout-page .payment-summary-title {
-  font-weight: 700;
-  font-size: 18px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--color-ink);
   margin-bottom: 12px;
 }
 
@@ -176,15 +197,17 @@
   grid-template-columns: 1fr auto;
 
   font-size: 15px;
+  color: var(--color-ink-muted);
   margin-bottom: 9px;
 }
 
 .checkout-page .payment-summary-money {
   text-align: right;
+  color: var(--color-ink);
 }
 
 .checkout-page .subtotal-row .payment-summary-money {
-  border-top: 1px solid rgb(222, 222, 222);
+  border-top: 1px solid var(--color-line);
 }
 
 .checkout-page .subtotal-row div {
@@ -192,19 +215,24 @@
 }
 
 .checkout-page .total-row {
-  color: rgb(25, 135, 84);
+  color: var(--color-black);
   font-weight: 700;
   font-size: 18px;
 
-  border-top: 1px solid rgb(222, 222, 222);
+  border-top: 1px solid var(--color-line);
   padding-top: 18px;
+}
+
+.checkout-page .total-row div {
+  color: var(--color-black);
 }
 
 .checkout-page .place-order-button {
   width: 100%;
   padding-top: 12px;
   padding-bottom: 12px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
 
   margin-top: 20px;
   margin-bottom: 19px;

@@ -14,28 +14,30 @@
 }
 
 .orders-page .page-title {
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: 26px;
+  color: var(--color-ink);
   margin-bottom: 25px;
 }
 
 .orders-page .orders-grid {
   display: grid;
   grid-template-columns: 1fr;
-  row-gap: 50px;
+  row-gap: 30px;
 }
 
 .orders-page .order-header {
-  background-color: rgb(255, 255, 255);
-  border: 1px solid rgb(222, 222, 222);
+  background-color: var(--color-black);
+  color: rgb(255, 255, 255);
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
   padding: 20px 25px;
-  border-top-left-radius: 5px;
-  border-top-right-radius: 5px;
+  border-top-left-radius: var(--radius-md);
+  border-top-right-radius: var(--radius-md);
 }
 
 .orders-page .order-header-left-section {
@@ -45,6 +47,11 @@
 
 .orders-page .order-header-label {
   font-weight: 700;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  display: block;
 }
 
 .orders-page .order-date,
@@ -54,6 +61,7 @@
 
 .orders-page .order-header-right-section {
   flex-shrink: 1;
+  font-weight: 600;
 }
 
 @media (max-width: 575px) {
@@ -86,11 +94,13 @@
 }
 
 .orders-page .order-details-grid {
+  background-color: var(--color-surface);
   padding: 40px 25px;
-  border: 1px solid rgb(222, 222, 222);
+  border: 1px solid var(--color-line);
   border-top: none;
-  border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 5px;
+  border-bottom-left-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
 
   display: grid;
   grid-template-columns: 110px 1fr 220px;
@@ -120,18 +130,23 @@
 .orders-page .product-image-container img {
   max-width: 110px;
   max-height: 110px;
+  border-radius: var(--radius-sm);
 }
 
 .orders-page .product-name {
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--color-ink);
   margin-bottom: 5px;
 }
 
 .orders-page .product-delivery-date {
+  color: var(--color-ink-muted);
   margin-bottom: 3px;
 }
 
 .orders-page .product-quantity {
+  color: var(--color-ink-muted);
   margin-bottom: 8px;
 }
 
@@ -139,7 +154,7 @@
   font-size: 14px;
   width: 140px;
   height: 36px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
 
   display: flex;
   align-items: center;
