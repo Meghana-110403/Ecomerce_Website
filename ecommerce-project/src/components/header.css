@@ -274,10 +274,18 @@
     display: none;
   }
 
-  .header .orders-text,
-  .header .login-text,
+  .header .orders-link,
+  .header .login-link {
+    display: none;
+  }
+
   .header .cart-text {
     display: none;
+  }
+
+  .header .cart-quantity {
+    top: -4px;
+    right: 8px;
   }
 
   .header.mobile-search-open .left-section,

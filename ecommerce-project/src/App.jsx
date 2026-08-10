@@ -25,14 +25,16 @@ function AppRoutes({cart, loadCart}) {
         onPriceChange={setPriceRange}
         onClearFilters={clearFilters}
       />
-      <Routes>
-        <Route path="/" element={<HomePage cart={cart} loadCart={loadCart}/>}></Route>
-        <Route path="checkout" element={<CheckoutPage cart={cart} loadCart={loadCart}/>}></Route>
-        <Route path="orders" element={<OrdersPage cart={cart} loadCart={loadCart}/>}></Route>
-        <Route path="tracking/:orderId/:productId" element={<TrackingPage cart={cart}/>}></Route>
-        <Route path="login" element={<LoginPage/>}></Route>
-        <Route path="*" element={<NotFoundPage cart={cart}/>}></Route>
-      </Routes>
+      <div className={`app-content ${isOpen ? 'app-content-shifted' : ''}`}>
+        <Routes>
+          <Route path="/" element={<HomePage cart={cart} loadCart={loadCart}/>}></Route>
+          <Route path="checkout" element={<CheckoutPage cart={cart} loadCart={loadCart}/>}></Route>
+          <Route path="orders" element={<OrdersPage cart={cart} loadCart={loadCart}/>}></Route>
+          <Route path="tracking/:orderId/:productId" element={<TrackingPage cart={cart}/>}></Route>
+          <Route path="login" element={<LoginPage/>}></Route>
+          <Route path="*" element={<NotFoundPage cart={cart}/>}></Route>
+        </Routes>
+      </div>
     </>
   );
 }

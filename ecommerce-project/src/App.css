@@ -1,0 +1,11 @@
+
+.app-content {
+    transition: margin-left 0.22s ease, width 0.22s ease;
+}
+
+@media (min-width: 801px) {
+    .app-content-shifted {
+        margin-left: 290px;
+        width: calc(100% - 290px);
+    }
+}

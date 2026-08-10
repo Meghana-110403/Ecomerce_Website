@@ -169,10 +169,16 @@
     cursor: pointer;
 }
 
-/* On wider screens the sidebar still opens as an overlay drawer
-   so page layout never needs to shift or reflow. */
+/* On wider screens the sidebar pushes the page content aside
+   instead of overlaying it, and sits below the fixed header. */
 @media (min-width: 801px) {
     .sidebar {
-    width: 290px;
+        width: 290px;
+        top: 60px;
+        height: calc(100vh - 60px);
+    }
+
+    .sidebar-backdrop {
+        display: none;
     }
 }
