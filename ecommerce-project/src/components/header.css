@@ -19,13 +19,41 @@
 }
 
 .header .left-section {
-  width: 60px;
+  width: 90px;
+  display: flex;
+  align-items: center;
 }
 
 @media (max-width: 800px) {
   .header .left-section {
     width: unset;
   }
+}
+
+.header .menu-button {
+  background: none;
+  border: none;
+  width: 34px;
+  height: 34px;
+  margin-right: 6px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.header .menu-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.header .menu-bar {
+  display: block;
+  width: 19px;
+  height: 2px;
+  background-color: white;
+  border-radius: 2px;
 }
 
 .header .header-link {
@@ -56,10 +84,48 @@
 
 .header .middle-section {
   flex: 1;
-  max-width: 850px;
+  max-width: 600px;
   margin-left: 10px;
   margin-right: 10px;
   display: flex;
+}
+
+.header .mobile-search-toggle {
+  display: none;
+  background: none;
+  border: none;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+}
+
+.header .mobile-search-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.header .mobile-search-toggle .search-icon {
+  color: white;
+  width: 19px;
+  height: 19px;
+}
+
+.header .search-input-wrap {
+  flex: 1;
+  display: flex;
+}
+
+.header .mobile-search-back {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  width: 34px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
 }
 
 .header .search-bar {
@@ -102,15 +168,15 @@
 }
 
 .header .search-icon {
+  width: 20px;
   height: 20px;
-  margin-left: 0px;
-  margin-top: 3px;
+  color: var(--color-black);
 }
 
 .header .right-section {
-  width: 180px;
   flex-shrink: 0;
   display: flex;
+  align-items: center;
   justify-content: end;
 }
 
@@ -135,6 +201,8 @@
   display: flex;
   align-items: center;
   position: relative;
+  padding-left: 13px;
+  padding-right: 13px;
 }
 
 .header .cart-icon {
@@ -157,7 +225,7 @@
 
   position: absolute;
   top: 2px;
-  right: 44px;
+  right: 57px;
 
   min-width: 18px;
   height: 18px;
@@ -172,4 +240,79 @@
   background-color: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.35);
   text-decoration: none;
+}
+
+.header .login-link {
+  color: white;
+  display: flex;
+  align-items: center;
+  padding-left: 13px;
+  padding-right: 13px;
+}
+
+.header .login-text {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.header .login-link.active {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  text-decoration: none;
+}
+
+/* Below 800px, the search bar collapses into a single icon.
+   Tapping it expands a full-width search overlay in the header. */
+@media (max-width: 800px) {
+  .header .mobile-search-toggle {
+    display: flex;
+  }
+
+  .header .search-input-wrap {
+    display: none;
+  }
+
+  .header .orders-text,
+  .header .login-text,
+  .header .cart-text {
+    display: none;
+  }
+
+  .header.mobile-search-open .left-section,
+  .header.mobile-search-open .right-section {
+    display: none;
+  }
+
+  .header.mobile-search-open .middle-section {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .header.mobile-search-open .mobile-search-toggle {
+    display: none;
+  }
+
+  .header.mobile-search-open .search-input-wrap {
+    display: flex;
+    width: 100%;
+  }
+
+  .header.mobile-search-open .mobile-search-back {
+    display: flex;
+  }
+}
+
+@media (max-width: 460px) {
+  .header .right-section {
+    width: auto;
+    gap: 2px;
+  }
+
+  .header .orders-link,
+  .header .login-link {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
 }

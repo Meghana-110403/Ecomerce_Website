@@ -1,6 +1,5 @@
 import { Link, useParams } from 'react-router';
 import './TrackingPage.css';
-import '../../components/header.css';
 import trackingFavIcon from '../../assets/images/tracking-favicon.png'
 import { Header } from '../../components/Header';
 import { useEffect, useState } from 'react';
@@ -22,7 +21,7 @@ export function TrackingPage({cart}){
     const orderProduct = order.products.find(
         (p)=>p.product.id === productId
     );
-    const totalDeliveryTimeMs= orderProduct.estimatedTimeDeliveryTimeMs - order.orderTimeMs;
+    const totalDeliveryTimeMs= orderProduct.estimatedDeliveryTimeMs - order.orderTimeMs;
     const timePassesMs = dayjs().valueOf() - order.orderTimeMs;
     let deliveryPercent = (timePassesMs / totalDeliveryTimeMs)*100;
     if(deliveryPercent > 100){
@@ -43,7 +42,7 @@ export function TrackingPage({cart}){
                     </Link>
                     <div className="delivery-date">
                         {isDelivered ? 'Delivered on' : 'Arriving on'}{' '}
-                        {dayjs(orderProduct.estimatedTimeDeliveryTimeMs).format('dddd, MMMM D')}
+                        {dayjs(orderProduct.estimatedDeliveryTimeMs).format('dddd, MMMM D')}
                     </div>
                     <div className="product-info">
                         {orderProduct.product.name}
