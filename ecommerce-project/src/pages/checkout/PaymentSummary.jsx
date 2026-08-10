@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { formatMoney } from "../../utils/money";
 import axios from 'axios';
-export function PaymentSummary(){
+export function PaymentSummary({cart}){
     const[paymentSummary, setPaymentSummary] = useState([]);
         useEffect(()=>{
             const fetchPaymentSummary = async()=>{
@@ -9,7 +9,7 @@ export function PaymentSummary(){
                 setPaymentSummary(response.data)
             }
             fetchPaymentSummary();
-        },[]);
+        },[cart]);
     return(
         <div className="payment-summary">
             <div className="payment-summary-title">
