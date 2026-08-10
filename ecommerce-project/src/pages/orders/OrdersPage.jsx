@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { Header } from '../../components/Header';
 import './OrdersPage.css';
 import ordersFavIcon from '../../assets/images/orders-favicon.png';
-export function OrdersPage({cart}){
+export function OrdersPage({cart, loadCart}){
     return(
         <>
             <link rel="icon" type="image/svg+xml" href={ordersFavIcon} />
@@ -13,7 +13,7 @@ export function OrdersPage({cart}){
 
             <div className="orders-page">
                 <div className="page-title">Your Orders</div>
-                <OrdersGrid />
+                <OrdersGrid loadCart={loadCart}/>
             </div>
         </>
     );
